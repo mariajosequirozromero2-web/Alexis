@@ -1,0 +1,920 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--night:#0b0a1d;--night2:#17132f;--pink:#f58acb;--purple:#a78bfa;--blue:#75d7f0;--green:#83e6b0;--gold:#ffd58a;--muted:#bdb7d3;--cream:#fff8ee;--ink:#493d43;--rose:#bd7895;--peach:#f5c7a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',sans-serif;background:var(--night);color:#f8f3ff}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:20;background:#0b0a1ded;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18}.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:3px}.brand:first-letter{color:var(--pink)}nav{display:flex;gap:8px}.nav-link{border:0;background:transparent;color:#c8c0da;padding:10px 13px;border-radius:22px;font-size:12px}.nav-link:hover,.nav-link.active{background:#ffffff12;color:#fff}.top-note{font-size:10px;letter-spacing:2px;color:var(--pink)}.view{display:none!important}.view.active{display:block!important}.view[hidden]{display:none!important}.home-view{min-height:calc(100vh - 140px);padding:85px 8% 65px;background:radial-gradient(ellipse at 50% 0%,#3b285d77,transparent 48%)}.home-intro{text-align:center;max-width:760px;margin:0 auto 48px}.eyebrow{display:block;color:var(--pink);font-size:10px;font-weight:800;letter-spacing:2.5px}.home-intro h1,.page-heading h1,.feelings-hero h1{font:700 clamp(42px,6vw,68px)/1.08 'Playfair Display',serif;margin:18px 0}.home-intro h1 em,.page-heading h1 em{color:var(--pink)}.home-intro p,.page-heading p,.feelings-hero p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:14px}.choice-grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}.choice-card{min-height:455px;padding:30px;border:1px solid #ffffff20;border-radius:25px;overflow:hidden;position:relative}.action-choice{background:linear-gradient(145deg,#201b42,#111329)}.emotion-choice{background:linear-gradient(145deg,#fff5e8,#f0d9d0);color:var(--ink);border-color:#fff}.card-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--pink);margin:25px 0 10px}.emotion-choice .card-kicker{color:#ad6d83}.choice-card h2{font:700 30px 'Playfair Display',serif;margin:0 0 12px}.choice-card p{font-size:13px;line-height:1.8;max-width:390px;color:var(--muted)}.emotion-choice p{color:#75636a}.primary-btn,.warm-btn{border:0;border-radius:25px;padding:13px 19px;background:linear-gradient(100deg,#8e6bea,#d36eae);color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 22px #9a6bd633}.warm-btn{background:linear-gradient(100deg,#c17b91,#e8a67f);color:#fff}.choice-card .primary-btn,.choice-card .warm-btn{margin-top:14px}.primary-btn b,.warm-btn b{margin-left:8px}.mini-action-tree,.mini-emotion-tree{height:155px;width:100%;position:relative;display:flex;align-items:center;justify-content:center}.mini-action-tree:before{content:"";position:absolute;width:160px;height:125px;top:10px;border-radius:50%;background:radial-gradient(circle,#9e82e9,#51448c 70%);box-shadow:0 0 45px #9f7be855}.mini-action-tree:after,.mini-emotion-tree:after{content:"";position:absolute;width:25px;height:80px;top:94px;background:linear-gradient(90deg,#69436e,#bd8b9d);border-radius:20px}.mini-action-tree span{z-index:1;position:absolute;font-size:23px;color:#ffe0a0}.mini-action-tree span:nth-child(1){left:35%;top:40px}.mini-action-tree span:nth-child(2){right:34%;top:62px;color:#ffadd9}.mini-action-tree span:nth-child(3){left:49%;top:15px}.mini-emotion-tree:before{content:"";position:absolute;width:170px;height:125px;top:10px;border-radius:48%;background:radial-gradient(circle,#b5d8a0,#80a77f 68%);box-shadow:0 0 35px #8aaf8b66}.mini-emotion-tree span{z-index:1;position:absolute;font-size:24px}.mini-emotion-tree span:nth-child(1){left:32%;top:28px;color:#ffb55d}.mini-emotion-tree span:nth-child(2){right:32%;top:58px;color:#f8d4d2}.mini-emotion-tree span:nth-child(3){left:49%;top:8px;color:#fff}.home-quote{text-align:center;color:#c8bbda;font:italic 16px 'Playfair Display',serif;margin:45px 0 0}.page-heading{text-align:center;padding:62px 7% 40px;background:radial-gradient(ellipse at 50% 0%,#39295d,transparent 60%)}.page-heading .back-btn,.feelings-hero .back-btn{display:block;margin:0 auto 35px}.back-btn{border:1px solid #ffffff35;background:#ffffff0b;color:#e9def8;border-radius:20px;padding:9px 15px;font-size:11px}.page-heading h1{font-size:clamp(40px,5vw,59px)}.page-heading p{max-width:670px}.action-stats{max-width:880px;margin:0 auto 35px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff0a;border:1px solid #ffffff18;border-radius:18px;text-align:center}.action-stats div{display:flex;flex-direction:column;gap:5px}.action-stats strong{font-size:28px;color:var(--pink)}.action-stats span{font-size:10px;color:var(--muted)}.action-layout{max-width:1120px;margin:0 auto;padding:0 25px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.action-tree-card,.form-card{border:1px solid #ffffff20;background:linear-gradient(145deg,#1b1937,#101126);border-radius:20px;overflow:hidden}.panel-top{padding:17px 20px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;font-weight:800;color:#e9dfff}.live-dot{color:var(--green)}.action-tree-scene{height:390px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#7752a955,transparent 55%),linear-gradient(#15152f,#0d1021)}.action-crown{position:absolute;width:310px;height:260px;top:40px;left:50%;transform:translateX(-50%);border-radius:48% 52% 48% 52%;background:radial-gradient(circle at 35% 28%,#c6a2f3,#7854ad 48%,#42336e 78%);box-shadow:0 0 35px #a78bfa55}.action-trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:65px;height:190px;border-radius:25px 25px 0 0;background:linear-gradient(90deg,#52365f,#c18a9d,#66446f)}.action-ground{position:absolute;bottom:-40px;left:20%;width:60%;height:75px;border-radius:50%;background:#34284c}.action-tree-scene>p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:11px;text-shadow:0 1px 4px #000}.action-leaf{position:absolute;z-index:4;width:25px;height:30px;border:1px solid #ffffff99;border-radius:80% 5% 80% 5%;box-shadow:0 0 12px #ffffff55;cursor:pointer;color:#fff}.tree-legend{padding:15px 18px;display:flex;gap:15px;flex-wrap:wrap;font-size:10px;color:#cfc8df}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}.pink{background:#e66db7}.blue{background:#58b8e4}.green{background:#4fc6a2}.gold{background:#e6ad55}.action-side{padding:20px 0}.action-side h2,.section-title h2{font:700 29px 'Playfair Display',serif;margin:10px 0}.action-side>p,.section-title p{color:var(--muted);font-size:12px;line-height:1.7}.form-card{padding:20px;display:flex;flex-direction:column;gap:10px}.form-card label,.feelings-control label{font-size:11px;color:#e6dff0;margin-top:6px}.form-card input,.form-card select,.form-card textarea,.feelings-control textarea,.reflection-card textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff27;background:#0d0e20;color:#fff;outline:none;font-size:12px}.form-card select option{background:#17152f}.form-feedback{min-height:14px;color:var(--green);font-size:11px;margin:0}.subsection{max-width:1120px;margin:85px auto 0;padding:0 25px}.section-title{text-align:center;margin-bottom:25px}.section-title .eyebrow{color:var(--pink)}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.challenge-card{padding:23px;border-radius:17px;background:#ffffff09;border:1px solid #ffffff1c}.challenge-icon{font-size:28px}.challenge-card h3{font-size:15px}.challenge-card p{min-height:45px;color:var(--muted);font-size:12px;line-height:1.7}.challenge-card button,.text-btn{border:0;background:transparent;color:var(--pink);font-size:11px;font-weight:800;padding:8px 0}.challenge-card.accepted{border-color:#83e6b088;background:#83e6b00c}.accepted-box{margin-top:20px;padding:18px 22px;border:1px solid #ffffff1b;border-radius:15px;background:#ffffff08}.accepted-box h3{font-size:13px}.accepted-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.9}.quiz-section{max-width:850px}.quiz-card{padding:25px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#211b42,#121329)}.quiz-question{font:600 19px 'Playfair Display',serif}.quiz-options{display:grid;gap:9px}.quiz-options button{text-align:left;padding:13px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff09;color:#eee;font-size:12px}.quiz-options button:hover{border-color:var(--purple)}.quiz-options button.correct{border-color:var(--green);background:#83e6b018}.quiz-options button.incorrect{border-color:#f58a9b}.quiz-feedback{font-size:12px;min-height:18px;color:var(--green)}.text-btn{float:right}.feed{display:grid;gap:12px;max-width:780px;margin:auto}.feed article{padding:18px 22px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff09}.feed b{font-size:12px;color:#fff}.feed p{font-size:12px;color:#d1c9e2}.feed small{font-size:10px;color:var(--pink)}
+/* El segundo árbol usa una identidad visual completamente distinta: jardín cálido y claro. */
+.feelings-view{background:#f8eee5;color:var(--ink);padding-bottom:75px}.feelings-hero{text-align:center;padding:55px 7% 48px;background:linear-gradient(135deg,#f8e5d8,#e8d7d0 55%,#d9e5d2)}.feelings-hero .eyebrow{color:#a76a7f}.feelings-hero .back-btn{border-color:#a97883;color:#785665;background:#ffffff66}.feelings-hero h1{color:#4e4a43}.feelings-hero h1 em{color:#ad7185}.feelings-hero p{color:#776b68}.feelings-layout{max-width:1120px;margin:38px auto 0;padding:0 25px;display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}.feelings-control,.feelings-tree-card,.reflection-card,.history-card{border:1px solid #e6d5cb;border-radius:22px;background:#fffaf5;box-shadow:0 12px 35px #9d78651a}.feelings-control{padding:27px}.feelings-control .eyebrow,.reflection-card .eyebrow,.history-card .eyebrow,.feelings-challenge .eyebrow{color:#b27687}.feelings-control h2,.reflection-card h2,.history-card h2,.feelings-challenge h2{font:700 27px 'Playfair Display',serif;color:#4e4a43;margin:12px 0}.feelings-control>p{font-size:12px;line-height:1.7;color:#807276}.emotion-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}.emotion-option{border:1px solid #e7d9d2;background:#fff;border-radius:13px;padding:12px 5px;color:#6c5b61;font-size:11px}.emotion-option span{display:block;font-size:25px;margin-bottom:6px}.emotion-option.selected{border-color:#bd8195;background:#f8e9ec;box-shadow:0 0 0 2px #bd81951c}.feelings-control label{display:block;color:#76656b;margin-bottom:8px}.feelings-control textarea,.reflection-card textarea{background:#fff;color:#51484a;border-color:#e5d6d0;resize:vertical}.feelings-control .warm-btn{margin-top:14px}.emotion-feedback{font-size:11px;color:#a66d80;min-height:16px}.feelings-tree-card{padding:20px}.feelings-tree-title{display:flex;justify-content:space-between;color:#98717a;font-size:10px;font-weight:800;letter-spacing:2px;padding:4px 7px 15px}.feelings-tree-title span:last-child{font-size:19px;color:#e9a65e}.feelings-tree-scene{height:390px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(#d8e8df,#f8e8d8 75%,#d7c5a7)}.sun{position:absolute;right:38px;top:27px;width:58px;height:58px;border-radius:50%;background:#f8c978;box-shadow:0 0 0 12px #f8c97833}.cloud{position:absolute;width:75px;height:20px;border-radius:20px;background:#ffffffaa;top:72px}.cloud:before,.cloud:after{content:"";position:absolute;bottom:0;background:inherit;border-radius:50%}.cloud:before{width:30px;height:30px;left:12px}.cloud:after{width:25px;height:25px;right:10px}.cloud-one{left:35px}.cloud-two{right:110px;top:125px;transform:scale(.7)}.feeling-crown{position:absolute;width:280px;height:225px;top:75px;left:50%;transform:translateX(-50%);border-radius:48% 52% 48% 52%;background:radial-gradient(circle at 35% 30%,#c4d7a4,#8db28d 65%,#719477);box-shadow:inset -12px -12px 25px #567f6655,0 12px 22px #668b6955}.feeling-trunk{position:absolute;width:54px;height:175px;bottom:0;left:50%;transform:translateX(-50%);border-radius:25px 25px 0 0;background:linear-gradient(90deg,#8e6654,#c89b79,#8e6654)}.feeling-ground{position:absolute;bottom:-42px;left:12%;width:76%;height:78px;border-radius:50%;background:#b7c69b}.emotion-leaf{position:absolute;z-index:5;width:23px;height:29px;border-radius:80% 5% 80% 5%;border:1px solid #ffffffb0;box-shadow:0 2px 7px #53694c55;animation:leafPop .4s ease}.feelings-total{display:flex;justify-content:space-between;align-items:center;padding:17px 8px 2px;color:#816b70;font-size:12px}.feelings-total strong{font-size:25px;color:#9c7180}.feelings-lower{max-width:1120px;padding:0 25px;margin:25px auto 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.reflection-card,.history-card{padding:24px}.reflection-card textarea{margin:8px 0 12px}.reflection-card .warm-btn{font-size:11px}.reflection-card p{font-size:11px;color:#9c7180}.history-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-heading h2{margin-top:6px}.clear-btn{border:1px solid #e3cfd0;border-radius:18px;background:transparent;color:#98717a;padding:8px 11px;font-size:10px}.history-list{display:grid;gap:9px;max-height:220px;overflow:auto}.history-item{padding:11px 13px;border-radius:12px;background:#f8eee8;display:flex;gap:10px;align-items:flex-start}.history-item span{font-size:20px}.history-item b{font-size:11px;color:#67555c}.history-item small{display:block;font-size:10px;color:#9a8588;margin-top:3px}.history-item p{font-size:11px;color:#7b6a6d;margin:4px 0 0}.history-card>div>p{font-size:12px;color:#8b7a7c}.feelings-challenge{max-width:1070px;margin:25px auto 0;padding:28px 30px;border-radius:20px;background:#e9ddd0;border:1px solid #d9c7b9;text-align:center}.feelings-challenge h2{margin:10px}.feelings-challenge p{max-width:700px;margin:8px auto 18px;font-size:12px;line-height:1.8;color:#776a66}.feelings-challenge .warm-btn{font-size:11px}.feelings-challenge #pauseFeedback{color:#8e6878;min-height:15px}
+footer{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #ffffff1b;color:#bdb7d3;font-size:11px}footer button{border:0;background:transparent;color:inherit;font-size:11px}
+@keyframes leafPop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@media(max-width:850px){.topbar{padding:0 4%}.top-note{display:none}.action-layout,.feelings-layout,.feelings-lower{grid-template-columns:1fr}.action-side{padding:10px 0}.choice-grid{gap:15px}.choice-card{padding:23px}.feelings-challenge{margin-left:25px;margin-right:25px}}
+@media(max-width:600px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:14px 5%}.topbar nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}.nav-link{font-size:10px;padding:8px}.home-view{padding:55px 5%}.choice-grid,.challenge-grid{grid-template-columns:1fr}.choice-card{min-height:420px}.home-intro h1{font-size:43px}.page-heading{padding:40px 6%}.action-layout,.feelings-layout,.feelings-lower,.subsection{padding-left:15px;padding-right:15px}.action-stats{margin:0 15px 25px;padding:15px 5px}.action-stats strong{font-size:23px}.action-stats span{font-size:9px}.action-tree-scene{height:330px}.action-crown{transform:translateX(-50%) scale(.8);transform-origin:top center}.feelings-hero{padding:38px 6%}.feelings-hero h1{font-size:44px}.feelings-tree-scene{height:330px}.feeling-crown{transform:translateX(-50%) scale(.8);transform-origin:top center}.emotion-picker{grid-template-columns:repeat(2,1fr)}.feelings-challenge{margin:22px 15px 0;padding:24px 18px}footer{flex-wrap:wrap;padding:22px 5%}footer span:nth-child(2){order:3;width:100%}}
+
+
+/* TERCER ÁRBOL: fibras de luz. Estética nocturna azul y cian, independiente de los otros dos. */
+.fibers-choice{background:linear-gradient(145deg,#102c48,#071323);border-color:#38bdf844;color:#f3faff}
+.fibers-choice .card-kicker{color:#38bdf8}
+.fibers-choice p{color:#b7cddd}
+.fiber-btn{border:0;border-radius:25px;padding:13px 19px;background:linear-gradient(120deg,#fde68a,#38bdf8,#34d399);color:#071323;font-size:12px;font-weight:800;margin-top:14px;box-shadow:0 8px 22px #38bdf833}
+.mini-fibers-tree{height:155px;width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.mini-fibers-tree:before{content:"";position:absolute;width:175px;height:125px;top:10px;border-radius:50%;background:radial-gradient(circle,#b9f3ff,#267b9c 52%,#102a50 78%);box-shadow:0 0 42px #38bdf877}
+.mini-fibers-tree:after{content:"";position:absolute;width:20px;height:85px;top:92px;border-radius:15px;background:linear-gradient(90deg,#247b9b,#fde68a,#247b9b)}
+.mini-fibers-tree span{position:absolute;z-index:1;color:#fff6b8;font-size:25px;text-shadow:0 0 12px #fff}
+.mini-fibers-tree span:nth-child(1){top:20px;left:34%}.mini-fibers-tree span:nth-child(2){top:58px;right:33%}.mini-fibers-tree span:nth-child(3){top:5px;left:53%;color:#7ee7ff}
+@media(min-width:1050px){.choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.choice-card{padding:24px}.choice-card h2{font-size:26px}.choice-card p{min-height:92px}}
+.fibers-view{background:#050b17;color:#edf8ff;padding-bottom:70px}
+.fibers-heading{text-align:center;padding:48px 7% 30px;background:radial-gradient(ellipse at 50% 0%,#164b6c,#071323 65%,#050b17)}
+.fibers-heading .back-btn{margin:0 auto 28px}
+.fibers-heading h1{font:700 clamp(40px,5vw,60px)/1.06 'Playfair Display',serif;margin:15px 0;color:#fff}
+.fibers-heading h1 em{color:#7dd3fc}
+.fibers-heading p{max-width:670px;margin:auto;color:#b6c8d9;font-size:13px;line-height:1.8}
+#arbol-fibras-widget{position:relative;width:calc(100% - 40px);max-width:1180px;height:680px;margin:25px auto;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 88%,#102542 0%,#070b19 52%,#03050c 100%);border:1px solid #7dd3fc38;box-shadow:0 30px 70px #0009,inset 0 0 80px #38bdf814;font-family:'DM Sans',sans-serif;color:#f8fafc;user-select:none}
+#arbol-fibras-widget *{box-sizing:border-box}
+#af-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.af-top-hud{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.5rem 1.7rem;pointer-events:none}
+.af-title-group{pointer-events:auto}.af-kicker{display:inline-block;font-size:.65rem;letter-spacing:.14em;font-weight:700;color:#38bdf8;margin-bottom:.35rem}
+.af-title{margin:0;font-size:clamp(1.2rem,2.3vw,1.8rem);font-weight:700;letter-spacing:-.02em;background:linear-gradient(120deg,#fff 15%,#bae6fd 55%,#fde68a 95%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.af-instruction{font-size:10px;color:#a9c6d8;margin:7px 0 0}
+.af-filtros{display:flex;flex-wrap:wrap;gap:.35rem;pointer-events:auto;background:#090e1ca8;backdrop-filter:blur(12px);padding:.4rem;border-radius:999px;border:1px solid #ffffff1a;max-width:100%}
+.af-chip{appearance:none;border:0;background:transparent;color:#cbd5e1;font-size:.72rem;font-weight:600;padding:.42rem .7rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.af-chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot,#e2e8f0);box-shadow:0 0 8px var(--dot,#e2e8f0)}
+.af-chip.active{background:#38bdf838;color:white;box-shadow:inset 0 0 0 1px #38bdf877}
+.af-popover{position:absolute;z-index:10;width:245px;padding:.85rem 1rem;border-radius:16px;background:#0a1020ed;backdrop-filter:blur(14px);border:1px solid #7dd3fc77;box-shadow:0 16px 35px #000a;transform:translate(-50%,-118%);pointer-events:none}
+.af-pop-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;font-size:.72rem}.af-pop-tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em}.af-pop-head span:last-child{color:#94a3b8}.af-pop-text{margin:0;font-size:.86rem;line-height:1.4;color:#f1f5f9}
+.af-bottom-dock{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:5;width:min(94%,900px);background:#0b1224d9;backdrop-filter:blur(16px);border:1px solid #7dd3fc44;border-radius:20px;padding:.65rem;box-shadow:0 20px 45px #000a}
+.af-dock-form{display:grid;grid-template-columns:135px minmax(120px,1fr) 130px auto;gap:.5rem;align-items:center}
+.af-dock-form select,.af-dock-form input{width:100%;min-width:0;height:42px;padding:0 .7rem;border-radius:11px;border:1px solid #ffffff25;background:#030712c9;color:#f8fafc;font-size:.78rem;outline:none}
+.af-dock-form select option{background:#071323;color:#fff}
+.af-btn-pulse{height:42px;padding:0 .9rem;border:0;border-radius:11px;font-weight:800;font-size:.78rem;color:#04101d;background:linear-gradient(135deg,#fde68a,#38bdf8 55%,#34d399);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.af-status{font-size:10px;color:#a8c9dc;margin:7px 5px 0;min-height:12px}
+.fiber-extra-grid{max-width:1080px;margin:30px auto 0;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fiber-quiz-card,.fiber-challenge-card{padding:25px;border:1px solid #7dd3fc38;border-radius:20px;background:linear-gradient(145deg,#10243b,#0b1427)}
+.fiber-extra-grid .eyebrow{color:#38bdf8}.fiber-extra-grid h2{font:700 25px 'Playfair Display',serif;margin:10px 0}.fiber-extra-grid p{color:#b7c9d8;font-size:12px;line-height:1.7}
+.af-answers{display:grid;gap:8px}.af-answers button{border:1px solid #ffffff25;background:#ffffff0a;color:#eef8ff;border-radius:10px;padding:12px;text-align:left;font-size:11px}.af-answers button:hover{border-color:#38bdf8}.af-answers button.right{border-color:#34d399;background:#34d39918}.af-answers button.wrong{border-color:#fb7185}
+#af-quiz-feedback{min-height:18px;color:#86e8b8;font-size:11px}.af-next-question{border:0;background:transparent;color:#7dd3fc;font-weight:800;font-size:11px;padding:8px 0}
+#af-challenges{display:grid;gap:12px;margin:18px 0}#af-challenges label{display:flex;align-items:flex-start;gap:9px;color:#e0ebf5;font-size:11px;line-height:1.5}#af-challenges input{accent-color:#38bdf8;margin-top:2px}.af-challenge-progress{color:#7dd3fc!important;font-weight:700}.fiber-return{text-align:center;margin:28px 0 0}
+@media(max-width:780px){#arbol-fibras-widget{height:760px}.af-dock-form{grid-template-columns:1fr 1fr}.af-dock-form #af-msg{grid-column:1/-1}.af-btn-pulse{grid-column:1/-1;justify-content:center}.af-top-hud{padding:1rem}.af-filtros{border-radius:16px}.fiber-extra-grid{grid-template-columns:1fr}}
+@media(max-width:520px){#arbol-fibras-widget{width:calc(100% - 20px);height:790px;margin:15px auto;border-radius:18px}.af-top-hud{gap:12px}.af-title-group{width:100%}.af-filtros{width:100%;justify-content:center}.af-chip{font-size:10px;padding:7px}.af-bottom-dock{bottom:.7rem;width:96%}.af-dock-form{grid-template-columns:1fr 1fr}.af-dock-form select,.af-dock-form input{font-size:11px}.fibers-heading{padding:35px 6%}.fiber-extra-grid{padding:0 15px}}
+
+
+/* Navegación de página única */
+html { scroll-padding-top: 90px; }
+.view, #arbol-digital { scroll-margin-top: 88px; }
+.topbar nav { flex-wrap: wrap; justify-content: center; }
+@media (max-width: 900px) {
+  .topbar { height: auto; min-height: 76px; padding: 14px 4%; flex-wrap: wrap; justify-content: center; }
+  .topbar nav { width: 100%; }
+}
+
+/* Sección integrada: Árbol Digital ITACE */
+.digital-page {
+  padding: 0 0 65px;
+  background: #f0f7ed;
+  color: #24452e;
+}
+.digital-heading {
+  padding: 65px 8% 45px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg,#124b2b,#278447);
+}
+.digital-heading h1 { font: 700 clamp(38px,5vw,58px)/1.1 'Playfair Display',serif; margin: 15px 0; }
+.digital-heading p { max-width: 720px; margin: auto; color: #e4f6e5; line-height: 1.8; }
+.digital-tree-section, .digital-section { padding: 42px 7%; text-align: center; }
+.digital-tree-section { background: linear-gradient(#dff4e2,#b7dfb4); }
+.digital-page h2 { color: #176537; margin: 0 0 18px; font: 700 28px 'Playfair Display',serif; }
+.digital-page p { line-height: 1.7; }
+.digital-page .arbol-container { position: relative; width: 340px; height: 390px; max-width: 100%; margin: 25px auto; }
+.digital-page .copas { position: absolute; width: 300px; height: 250px; top: 5px; left: 20px; background: radial-gradient(circle,#a8e66d,#23843d); border-radius: 50%; box-shadow: 0 0 30px #77bb66; overflow: hidden; animation: digitalCrecer 3s infinite alternate; }
+.digital-page .hoja { position: absolute; width: 12px; height: 18px; background: #65c947; border-radius: 80% 0 80% 0; transform: rotate(35deg); animation: digitalAparecer 1s ease; }
+.digital-page .tronco { position: absolute; width: 65px; height: 190px; bottom: 0; left: 137px; background: linear-gradient(90deg,#633a20,#a86a35,#633a20); border-radius: 45% 45% 10% 10%; z-index: 1; }
+.digital-page .raices { position: absolute; bottom: -3px; left: 75px; width: 190px; height: 35px; border-bottom: 12px solid #704526; border-radius: 50%; }
+@keyframes digitalCrecer { from { transform:scale(.96) } to { transform:scale(1.04) } }
+@keyframes digitalAparecer { from { transform:scale(0);opacity:0 } to { transform:scale(1);opacity:1 } }
+.digital-page .retos-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; max-width:1100px; margin:auto; }
+.digital-page .reto { background:white; padding:22px; border-radius:15px; box-shadow:0 4px 12px #0002; }
+.digital-page .reto span { font-size:36px; }
+.digital-page .reto h3 { color:#238447; margin:10px; }
+.digital-page form { background:white; max-width:550px; margin:auto; padding:28px; border-radius:18px; box-shadow:0 5px 15px #0002; text-align:left; }
+.digital-page label { display:block; margin-top:14px; font-weight:bold; }
+.digital-page input, .digital-page select, .digital-page textarea { width:100%; padding:12px; margin-top:8px; border:1px solid #b7d4b8; border-radius:8px; font-size:15px; color:#24452e; background:white; }
+.digital-page textarea { min-height:95px; }
+.digital-page form button { width:100%; padding:14px; margin-top:20px; background:#238447; color:white; border:0; border-radius:8px; font-weight:bold; }
+.digital-page form button:hover { background:#145b30; }
+.digital-page .estadisticas-container { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; }
+.digital-page .estadistica { background:white; padding:25px; width:200px; border-radius:15px; box-shadow:0 4px 12px #0002; }
+.digital-page .estadistica h3 { font-size:34px; color:#218545; margin:0 0 8px; }
+.digital-page .reconocimientos { background:#d8efd5; }
+.digital-page .aportacion { background:white; color:#24452e; padding:18px; margin:14px auto; max-width:800px; border-radius:12px; text-align:left; box-shadow:0 3px 10px #0002; }
+.digital-page .aportacion button { width:48%; margin:12px 1% 0 0; }
+.digital-page .aportacion .rechazar { background:#b83232; }
+.digital-page #digital-mensaje { min-height:22px; color:#176537; font-weight:600; }
+@media(max-width:600px) {
+  .digital-page .arbol-container { transform:scale(.85); transform-origin:top center; margin-bottom:-25px; }
+  .topbar nav { gap:3px; }
+  .nav-link { padding:8px; font-size:10px; }
+}
+
+/* Navegación por pantallas independientes */
+.view{min-height:calc(100vh - 76px)}
+.digital-page{padding-bottom:70px}
+.digital-page>.digital-heading{padding-top:25px}
+.back-btn{transition:background .2s ease,transform .2s ease}
+.back-btn:hover{background:#ffffff18;transform:translateY(-1px)}
+
+
+/* Cuarta tarjeta: Árbol Digital ITACE */
+.digital-choice {
+  background: linear-gradient(145deg,#173f2b,#0b2118);
+  border-color: #71c58b55;
+  color: #f2fff4;
+}
+.digital-choice .card-kicker { color: #91e6a5; }
+.digital-choice p { color: #c1d9c6; }
+.digital-btn {
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 19px;
+  background: linear-gradient(110deg,#8bd49b,#d7f3a5);
+  color: #12351f;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 14px;
+  box-shadow: 0 8px 22px #67b77c33;
+}
+.digital-btn b { margin-left: 8px; }
+.mini-digital-tree {
+  height: 155px; width: 100%; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.mini-digital-tree:before {
+  content: ""; position: absolute; width: 175px; height: 125px; top: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#b7f4c1,#3e9b62 55%,#16452c 80%);
+  box-shadow: 0 0 42px #71d88c77;
+}
+.mini-digital-tree:after {
+  content: ""; position: absolute; width: 22px; height: 85px; top: 92px;
+  border-radius: 15px; background: linear-gradient(90deg,#76583b,#c7a477,#76583b);
+}
+.mini-digital-tree span {
+  position: absolute; z-index: 1; color: #f5ffd0;
+  font-size: 25px; text-shadow: 0 0 12px #d7ffb0;
+}
+.mini-digital-tree span:nth-child(1) { top: 20px; left: 34%; }
+.mini-digital-tree span:nth-child(2) { top: 58px; right: 33%; }
+.mini-digital-tree span:nth-child(3) { top: 5px; left: 53%; color: #a9f3c1; }
+@media (min-width: 1050px) {
+  .choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 1050px; }
+  .choice-card { min-height: 430px; padding: 27px; }
+}
+
+/* REDISEÑO DEL ÁRBOL 02 · EMOCIONES
+   Solo cambia su apariencia; conserva intactos sus elementos y funcionamiento. */
+.feelings-tree-card{
+  background:linear-gradient(145deg,#fffaf6,#f4e9e8);
+  border-color:#e7d5df;
+  box-shadow:0 18px 45px rgba(93,65,104,.13);
+}
+.feelings-tree-title{color:#745c82}
+.feelings-tree-title span:last-child{color:#f2bd62;text-shadow:0 0 16px #f2bd6288}
+.feelings-tree-scene{
+  isolation:isolate;
+  height:420px;
+  border:1px solid rgba(255,255,255,.55);
+  background:
+    radial-gradient(circle at 12% 20%,rgba(255,255,255,.95) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 17%,rgba(255,255,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 68% 35%,rgba(255,224,164,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 25% 43%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 70%,#a9d9d1 0%,#7399b7 38%,#394c82 75%,#242d5a 100%);
+  box-shadow:inset 0 0 55px rgba(17,28,72,.24);
+}
+.feelings-tree-scene::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 78%,rgba(255,226,167,.26),transparent 48%);
+}
+.feelings-tree-scene .sun{
+  width:48px;height:48px;right:42px;top:30px;
+  background:radial-gradient(circle at 35% 30%,#fff5c9,#ffd477 65%,#f3a85f);
+  box-shadow:0 0 0 9px rgba(255,213,132,.13),0 0 35px rgba(255,210,117,.7);
+}
+.feelings-tree-scene .cloud{opacity:.62;background:#fff4f1}
+.feeling-crown{
+  z-index:2;
+  width:290px;height:225px;top:72px;
+  border-radius:48% 52% 45% 55%;
+  background:
+    radial-gradient(ellipse at 30% 24%,#e5f8b7 0%,transparent 25%),
+    radial-gradient(ellipse at 70% 28%,#a9f0cf 0%,transparent 28%),
+    radial-gradient(ellipse at 52% 65%,#55c99b 0%,transparent 47%),
+    radial-gradient(ellipse at 38% 45%,#87d98e 0%,#328d76 72%,#246b68 100%);
+  box-shadow:
+    -65px 28px 0 -28px #68c99b,
+    65px 25px 0 -27px #78d6a2,
+    -34px -25px 0 -23px #b4e9a4,
+    39px -30px 0 -25px #9ce4b2,
+    0 14px 34px rgba(20,83,78,.35),
+    0 0 35px rgba(107,231,184,.38),
+    inset -14px -17px 25px rgba(20,74,72,.34),
+    inset 12px 10px 24px rgba(232,255,199,.35);
+  animation:emotionCanopyGlow 5s ease-in-out infinite alternate;
+}
+.feeling-trunk{
+  z-index:1;width:58px;height:190px;bottom:0;
+  background:linear-gradient(90deg,#604b69 0%,#9c7181 25%,#d5a17e 50%,#916779 76%,#58455e 100%);
+  box-shadow:inset 7px 0 9px rgba(255,224,187,.2),0 0 18px rgba(31,45,76,.25);
+}
+.feeling-trunk::before,.feeling-trunk::after{
+  content:"";position:absolute;bottom:112px;width:18px;height:115px;
+  border-radius:100% 0 55% 20%;border-left:8px solid #a87c7e;
+  transform-origin:bottom center;
+}
+.feeling-trunk::before{left:5px;transform:rotate(-42deg)}
+.feeling-trunk::after{right:5px;transform:scaleX(-1) rotate(-42deg)}
+.feeling-ground{
+  z-index:3;bottom:-43px;left:7%;width:86%;height:78px;
+  background:radial-gradient(ellipse at 50% 0%,#d9e9ad,#91c59b 60%,#5e9a83 100%);
+  box-shadow:0 -8px 25px rgba(193,239,177,.2);
+}
+.emotion-leaf{
+  z-index:5;width:25px;height:31px;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 0 10px rgba(255,255,255,.5),0 3px 8px rgba(24,48,70,.24);
+  filter:saturate(1.12);
+}
+.feelings-total{color:#76617b}
+.feelings-total strong{color:#8b6ca1}
+@keyframes emotionCanopyGlow{
+  from{filter:saturate(1);transform:translateX(-50%) scale(1)}
+  to{filter:saturate(1.15) brightness(1.06);transform:translateX(-50%) scale(1.018)}
+}
+@media(max-width:600px){.feelings-tree-scene{height:350px}.feeling-crown{transform:translateX(-50%) scale(.82);transform-origin:top center}}
+
+/* ÁRBOL 02 · nueva copa luminosa, con ramas visibles y ambiente mágico.
+   Se limita a la vista de emociones; no modifica los otros árboles ni su lógica. */
+.feelings-view{background:#090d2b;color:#f7edff}
+.feelings-hero{background:radial-gradient(ellipse at 50% 0%,#45317d 0%,#17183e 55%,#090d2b 100%)}
+.feelings-hero h1{color:#fff4ff}
+.feelings-hero h1 em{color:#f49be6}
+.feelings-hero p{color:#d1c8ee}
+.feelings-hero .eyebrow{color:#f3a1ed}
+.feelings-hero .back-btn{color:#f5eaff;border-color:#b78aff88;background:#ffffff0c}
+.feelings-tree-card{background:linear-gradient(145deg,#171744,#101332);border:1px solid #a98cff66;box-shadow:0 18px 50px #03051b88}
+.feelings-tree-title{color:#e7d7ff}
+.feelings-tree-title span:last-child{color:#ffe38b}
+.feelings-tree-scene{
+  height:440px;border:1px solid #9c8cff55;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 85% 12%,#b8d9ff 0 1.5px,transparent 3px),
+    radial-gradient(circle at 70% 32%,#ffe9a6 0 1.5px,transparent 3px),
+    radial-gradient(circle at 22% 55%,#e6a7ff 0 1px,transparent 3px),
+    radial-gradient(ellipse at 50% 90%,#273d78 0%,#151b50 48%,#080d2b 100%);
+  box-shadow:inset 0 0 70px #02051d99;
+}
+.feelings-tree-scene::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 73%,#63d9ff30,transparent 48%),radial-gradient(ellipse at 50% 100%,#d28aff22,transparent 55%);
+}
+.feelings-tree-scene::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:8%;right:8%;bottom:15px;height:25px;
+  border-radius:50%;background:#7fe8ff55;filter:blur(20px);
+}
+.feelings-tree-scene .sun{width:42px;height:42px;right:35px;top:25px;background:#ffe7a2;box-shadow:0 0 0 10px #ffe7a21c,0 0 35px #ffe7a2aa}
+.feelings-tree-scene .cloud{opacity:.28;background:#c9c4ff;filter:blur(1px)}
+.feeling-crown{
+  z-index:2;top:62px;width:min(76%,360px);height:260px;left:50%;transform:translateX(-50%);border-radius:48% 52% 45% 55%;
+  background:
+    radial-gradient(ellipse at 22% 54%,#a76cff 0 13%,transparent 31%),
+    radial-gradient(ellipse at 35% 25%,#67e9ff 0 16%,transparent 35%),
+    radial-gradient(ellipse at 63% 22%,#72f0d1 0 17%,transparent 36%),
+    radial-gradient(ellipse at 78% 52%,#5dbbff 0 16%,transparent 34%),
+    radial-gradient(ellipse at 50% 65%,#49d7b3 0 24%,transparent 48%),
+    radial-gradient(ellipse at 50% 45%,#a2eaff 0%,#4b9de4 48%,#5943a9 78%,transparent 100%);
+  box-shadow:-78px 30px 0 -34px #7d64df,-58px -25px 0 -30px #b27bfa,70px 28px 0 -32px #5fc8fa,55px -27px 0 -30px #65e5d2,0 0 28px #7deaff99,0 0 65px #a76aff66,inset 0 -18px 30px #161c6955;
+  animation:emotionCanopyGlow 4s ease-in-out infinite alternate;
+}
+.feeling-crown::before,.feeling-crown::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#d7ffff,#63dfff 48%,#4e73d8 100%);
+  box-shadow:0 0 18px #67eaffaa,0 0 35px #a77bff55;
+}
+.feeling-crown::before{width:94px;height:84px;left:-24px;top:82px;background:radial-gradient(circle at 35% 30%,#e6c7ff,#a66dff 60%,#6549c9)}
+.feeling-crown::after{width:105px;height:92px;right:-22px;top:92px;background:radial-gradient(circle at 35% 30%,#d8fff2,#52e0bd 60%,#258d9b)}
+.feeling-trunk{
+  z-index:2;width:65px;height:205px;bottom:0;border-radius:48% 48% 0 0;
+  background:linear-gradient(90deg,#30275e 0%,#7652a0 22%,#c28bc4 48%,#7952a5 72%,#28285d 100%);
+  box-shadow:inset 9px 0 13px #e5c5ff33,0 0 24px #a77aff66;
+}
+.feeling-trunk::before,.feeling-trunk::after{
+  bottom:112px;width:26px;height:145px;border:0;border-left:13px solid #9366c5;border-radius:90% 0 0 0;
+  filter:drop-shadow(0 0 7px #9c8cff99);
+}
+.feeling-trunk::before{left:3px;transform:rotate(-48deg)}
+.feeling-trunk::after{right:3px;transform:scaleX(-1) rotate(-48deg)}
+.feeling-ground{z-index:3;bottom:-48px;left:3%;width:94%;height:88px;background:radial-gradient(ellipse at 50% 0%,#5fe8d6aa,#396e9d 42%,#20265d 75%,transparent 100%);box-shadow:0 -7px 30px #68dcff44}
+.emotion-leaf{z-index:5;width:25px;height:31px;border:1px solid #ffffffdd;box-shadow:0 0 9px #fff9,0 0 20px currentColor,0 3px 8px #080b2b99;filter:saturate(1.35)}
+.feelings-total{color:#d7c9f2}.feelings-total strong{color:#f39ce7;text-shadow:0 0 15px #f39ce766}
+.feelings-control,.reflection-card,.history-card{background:#17163c;border-color:#7566a866;color:#f5eaff;box-shadow:0 15px 38px #02051c66}
+.feelings-control h2,.reflection-card h2,.history-card h2{color:#fff1ff}
+.feelings-control>p,.feelings-control label{color:#d1c7e9}
+.feelings-control .eyebrow,.reflection-card .eyebrow,.history-card .eyebrow,.feelings-challenge .eyebrow{color:#f39ce7}
+.emotion-option{background:#24204e;border-color:#63568d;color:#f4eaff}
+.emotion-option.selected{background:#51336c;border-color:#ef9ce8;box-shadow:0 0 0 2px #ef9ce833,0 0 18px #e88be844}
+.feelings-control textarea,.reflection-card textarea{background:#0d1234;color:#fff;border-color:#665b91}
+.emotion-feedback,.reflection-card p{color:#f0a5df}
+.history-item{background:#24204e}.history-item b,.history-item p{color:#f4eaff}.history-item small{color:#c5b6df}
+.clear-btn{border-color:#78699f;color:#e8d9ff}
+.feelings-challenge{background:linear-gradient(120deg,#201b4c,#172d50);border-color:#7864a9;color:#f4eaff}
+.feelings-challenge h2{color:#fff1ff}.feelings-challenge p{color:#d4cbed}.feelings-challenge #pauseFeedback{color:#f1a6e2}
+@media(max-width:600px){.feelings-tree-scene{height:360px}.feeling-crown{top:54px;width:78%;height:220px}.feeling-trunk{height:170px}}
+
+/* =========================================
+   ÁRBOL DE HUELLAS - DISEÑO LUMINOSO
+   Inspirado en la imagen de referencia
+========================================= */
+
+.action-tree-scene {
+    height: 430px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 90%, #163b5b 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #17123c, #080817 75%);
+}
+
+/* Brillo detrás del árbol */
+.action-tree-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 25%, #a78bfa 1px, transparent 3px),
+        radial-gradient(circle at 75% 30%, #38bdf8 2px, transparent 4px),
+        radial-gradient(circle at 40% 15%, #fbbf24 1px, transparent 3px),
+        radial-gradient(circle at 85% 65%, #e879f9 2px, transparent 4px),
+        radial-gradient(circle at 15% 70%, #38bdf8 1px, transparent 3px);
+    background-size: 130px 120px;
+    opacity: .8;
+    animation: estrellasArbol 5s linear infinite;
+}
+
+/* Copa: desaparece la forma morada */
+.action-crown {
+    position: absolute;
+    width: 340px;
+    height: 300px;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0;
+    background:
+        linear-gradient(65deg, transparent 48%, #fbbf24 49%, #ff9d42 50%, transparent 51%),
+        linear-gradient(-55deg, transparent 48%, #38bdf8 49%, #fbbf24 50%, transparent 51%),
+        linear-gradient(25deg, transparent 48%, #a78bfa 49%, #fbbf24 50%, transparent 51%),
+        linear-gradient(-25deg, transparent 48%, #f472b6 49%, #fbbf24 50%, transparent 51%);
+    box-shadow: none;
+}
+
+/* Ramas luminosas */
+.action-crown::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(25deg, transparent 48%, #ffbd55 49%, #fff0a6 50%, transparent 51%),
+        linear-gradient(-30deg, transparent 48%, #55dfff 49%, #c5f7ff 50%, transparent 51%),
+        linear-gradient(65deg, transparent 49%, #ff8a45 50%, transparent 51%),
+        linear-gradient(-65deg, transparent 49%, #bd8aff 50%, transparent 51%);
+    filter: drop-shadow(0 0 7px #ffbd55);
+}
+
+/* Tronco de energía */
+.action-trunk {
+    width: 48px;
+    height: 205px;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+    background:
+        linear-gradient(90deg,
+        #8c421c,
+        #ffb347 25%,
+        #fff1a6 48%,
+        #ff9b32 65%,
+        #7b3e29);
+    box-shadow:
+        0 0 12px #ffb347,
+        0 0 30px #ff9d32,
+        0 0 55px #ffcf70;
+}
+
+/* Raíces luminosas */
+.action-ground {
+    bottom: -30px;
+    left: 8%;
+    width: 84%;
+    height: 75px;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse, #ffce65 0%, #237da8 35%, #101d46 75%);
+    box-shadow:
+        0 -8px 30px #ffba4d88,
+        0 0 45px #38bdf855;
+}
+
+/* Huellas / luces sobre el árbol */
+.action-leaf {
+    width: 10px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid #fff5c4;
+    background: #ffd166;
+    box-shadow:
+        0 0 7px #fff,
+        0 0 15px #ffb347,
+        0 0 25px #f97316;
+    animation: luzHuellas 2s ease-in-out infinite alternate;
+}
+
+/* Mensaje inferior */
+.action-tree-scene > p {
+    z-index: 6;
+    color: #fff2c4;
+    text-shadow: 0 0 10px #ffb347;
+}
+
+/* Animaciones */
+@keyframes luzHuellas {
+    from {
+        opacity: .55;
+        filter: brightness(.8);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.7);
+    }
+}
+
+@keyframes estrellasArbol {
+    from {
+        opacity: .5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =================================
+   MEJORAS: ÁRBOL DE HUELLAS
+================================= */
+
+.accepted-challenge-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.complete-challenge-btn {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.complete-challenge-btn:hover {
+  transform: translateY(-2px);
+}
+
+.complete-challenge-btn:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+/* =================================
+   MEJORAS: ÁRBOL DIGITAL
+================================= */
+
+.digital-progress {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.12);
+  text-align: center;
+}
+
+.digital-progress h3 {
+  margin-top: 0;
+}
+
+.digital-progress-bar {
+  height: 13px;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.2);
+}
+
+#digital-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: #65c947;
+  transition: width .4s ease;
+}
+
+.digital-reto-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.digital-reto-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.digital-reto-btn:disabled {
+  cursor: default;
+  opacity: .7;
+}
+
+
+/* =========================================================
+   REDISEÑO VISUAL DE LOS ÁRBOLES 1, 2 Y 4
+   El árbol 3 (Fibras Vivas) no se modifica.
+   ========================================================= */
+
+/* ÁRBOL 1 · HUELLAS
+   Inspiración: árbol comunitario con copa abundante,
+   hojas luminosas y raíces extendidas.
+*/
+.actions-view .action-tree-card {
+  background: linear-gradient(145deg, #10243a, #081426);
+  border-color: #7dd8ba55;
+  box-shadow: 0 18px 48px #020b1a99;
+}
+.actions-view .panel-top { color: #d8fff0; }
+.actions-view .action-tree-scene {
+  height: 430px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 92%, #1d6b65 0%, transparent 43%),
+    radial-gradient(ellipse at 50% 42%, #183f54 0%, #0b1b32 65%, #071326 100%);
+}
+.actions-view .action-tree-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background:
+    radial-gradient(circle at 12% 22%, #d9fff2 0 1px, transparent 2px),
+    radial-gradient(circle at 83% 18%, #a7f3d0 0 1.5px, transparent 3px),
+    radial-gradient(circle at 24% 66%, #f9d78a 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 72%, #8de8d0 0 1px, transparent 3px);
+  background-size: 95px 85px;
+}
+.actions-view .action-crown {
+  z-index: 2;
+  top: 25px;
+  width: min(78%, 365px);
+  height: 285px;
+  border-radius: 48% 52% 45% 55%;
+  background:
+    radial-gradient(circle at 18% 58%, #b4f0a0 0 3%, transparent 17%),
+    radial-gradient(circle at 31% 27%, #d5f6a7 0 4%, transparent 19%),
+    radial-gradient(circle at 52% 18%, #8fe5b1 0 5%, transparent 21%),
+    radial-gradient(circle at 76% 30%, #c7f29a 0 4%, transparent 20%),
+    radial-gradient(circle at 83% 61%, #78dcae 0 5%, transparent 19%),
+    radial-gradient(circle at 55% 67%, #4bbd91 0 15%, transparent 39%),
+    radial-gradient(ellipse at 50% 48%, #a6e7a1 0%, #4aa985 54%, #226b70 82%, transparent 100%);
+  filter: saturate(1.15);
+  box-shadow: 0 0 34px #68e5b766, 0 0 78px #49c9a533;
+  animation: huellasCopaRespira 5s ease-in-out infinite alternate;
+}
+.actions-view .action-crown::before,
+.actions-view .action-crown::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -80px;
+  width: 18px;
+  height: 210px;
+  border-radius: 100%;
+  transform-origin: bottom;
+  background: linear-gradient(#9de5b4, #bd956e 68%, #79563e);
+  box-shadow: 0 0 12px #8ce8c555;
+}
+.actions-view .action-crown::before { transform: translateX(-50%) rotate(-42deg); }
+.actions-view .action-crown::after { transform: translateX(-50%) rotate(42deg); }
+.actions-view .action-trunk {
+  z-index: 1;
+  width: 66px;
+  height: 190px;
+  background: linear-gradient(90deg, #674936, #c39a6b 48%, #75513a);
+  box-shadow: 0 0 24px #e2bd8055;
+}
+.actions-view .action-trunk::before,
+.actions-view .action-trunk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 95px;
+  height: 25px;
+  border-bottom: 12px solid #9c7957;
+  border-radius: 50%;
+}
+.actions-view .action-trunk::before { right: 35px; transform: rotate(19deg); }
+.actions-view .action-trunk::after { left: 35px; transform: scaleX(-1) rotate(19deg); }
+.actions-view .action-ground {
+  z-index: 0;
+  background: radial-gradient(ellipse, #2b8771, #164b54 65%, transparent 100%);
+  box-shadow: 0 -8px 30px #4be0b344;
+}
+.actions-view .action-leaf {
+  border-radius: 80% 8% 80% 8%;
+  border-color: #eaffdf;
+  box-shadow: 0 0 9px #fff, 0 0 20px currentColor;
+}
+@keyframes huellasCopaRespira {
+  from { transform: translateX(-50%) scale(.985); filter: brightness(.94) saturate(1.05); }
+  to { transform: translateX(-50%) scale(1.025); filter: brightness(1.13) saturate(1.2); }
+}
+
+/* ÁRBOL 2 · EMOCIONES
+   Inspiración: árbol esmeralda de hojas densas y tronco dorado
+   con raíces luminosas.
+*/
+.feelings-view .feelings-tree-card {
+  background: linear-gradient(145deg, #092d2b, #071b24);
+  border: 1px solid #6ce5a866;
+  box-shadow: 0 18px 50px #03141199;
+}
+.feelings-view .feelings-tree-title { color: #d9ffed; }
+.feelings-view .feelings-tree-title span:last-child {
+  color: #ffe9a2;
+  text-shadow: 0 0 18px #ffd76a;
+}
+.feelings-view .feelings-tree-scene {
+  height: 440px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 82%, #1a7658 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 42%, #0c3d3a 0%, #061e29 72%);
+  box-shadow: inset 0 0 65px #020d12aa;
+}
+.feelings-view .feelings-tree-scene::before {
+  background:
+    radial-gradient(circle at 12% 18%, #c8ffe5 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 20%, #b7ffd8 0 1.5px, transparent 3px),
+    radial-gradient(ellipse at 50% 78%, #f5c75c33, transparent 48%);
+}
+.feelings-view .feelings-tree-scene .sun {
+  background: radial-gradient(circle at 35% 30%, #fff8cf, #ffd76a 65%, #f29c38);
+  box-shadow: 0 0 0 10px #ffdc771c, 0 0 38px #ffd76aaa;
+}
+.feelings-view .feelings-tree-scene .cloud { opacity: .12; }
+.feelings-view .feeling-crown {
+  top: 55px;
+  width: min(78%, 370px);
+  height: 270px;
+  border-radius: 48% 52% 45% 55%;
+  background:
+    radial-gradient(circle at 18% 55%, #a7f06e 0 4%, transparent 20%),
+    radial-gradient(circle at 30% 23%, #d1ff8c 0 5%, transparent 22%),
+    radial-gradient(circle at 52% 15%, #8de65f 0 5%, transparent 23%),
+    radial-gradient(circle at 77% 29%, #b6f477 0 5%, transparent 22%),
+    radial-gradient(circle at 85% 60%, #62d96e 0 5%, transparent 20%),
+    radial-gradient(circle at 48% 66%, #38b96b 0 18%, transparent 42%),
+    radial-gradient(ellipse at 50% 48%, #b6f17b 0%, #4ebc64 48%, #176b4d 82%, transparent 100%);
+  box-shadow: 0 0 35px #6ee77a88, 0 0 80px #2acb7866;
+  animation: emocionesBrillo 4.5s ease-in-out infinite alternate;
+}
+.feelings-view .feeling-crown::before,
+.feelings-view .feeling-crown::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -82px;
+  width: 13px;
+  height: 190px;
+  border-radius: 100%;
+  transform-origin: bottom;
+  background: linear-gradient(#8be78a, #e9b85d 55%, #a56a32);
+  box-shadow: 0 0 13px #f3c66a88;
+}
+.feelings-view .feeling-crown::before { transform: translateX(-50%) rotate(-43deg); }
+.feelings-view .feeling-crown::after { transform: translateX(-50%) rotate(43deg); }
+.feelings-view .feeling-trunk {
+  z-index: 2;
+  width: 57px;
+  height: 190px;
+  background: linear-gradient(90deg, #8a5429, #ffd477 48%, #a76a32);
+  box-shadow: 0 0 24px #ffc85b88;
+}
+.feelings-view .feeling-trunk::before,
+.feelings-view .feeling-trunk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 90px;
+  height: 30px;
+  border-bottom: 12px solid #d99b48;
+  border-radius: 50%;
+}
+.feelings-view .feeling-trunk::before { right: 30px; transform: rotate(20deg); }
+.feelings-view .feeling-trunk::after { left: 30px; transform: scaleX(-1) rotate(20deg); }
+.feelings-view .feeling-ground {
+  background: radial-gradient(ellipse, #42bd79, #145c4d 68%, transparent);
+  box-shadow: 0 -8px 28px #6be59a66;
+}
+.feelings-view .emotion-leaf {
+  border-radius: 50% 5% 50% 5%;
+  box-shadow: 0 0 12px currentColor, 0 0 22px #baffd477;
+}
+@keyframes emocionesBrillo {
+  from { filter: brightness(.94) saturate(1.05); transform: translateX(-50%) scale(.985); }
+  to { filter: brightness(1.16) saturate(1.2); transform: translateX(-50%) scale(1.025); }
+}
+
+/* ÁRBOL 4 · DIGITAL ITACE
+   Inspiración: árbol abstracto de fibras turquesa, copa de luz
+   y raíces eléctricas azul cian.
+*/
+.digital-page {
+  background: #041321;
+  color: #e5fbff;
+}
+.digital-page .digital-heading {
+  background:
+    radial-gradient(ellipse at 50% 110%, #087e83 0%, transparent 55%),
+    linear-gradient(135deg, #061a35, #073b50 55%, #071a35);
+}
+.digital-page .digital-heading .eyebrow { color: #7ff7e6; }
+.digital-page .digital-heading p { color: #c1f4f0; }
+.digital-page .digital-tree-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #0a3d55 0%, #061d35 62%, #03111f 100%);
+  color: #e5fbff;
+}
+.digital-page .digital-tree-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, #b8ffff 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 24%, #75eaff 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 78%, #48d8ff 0 1px, transparent 2px);
+  background-size: 105px 90px;
+  opacity: .6;
+}
+.digital-page .digital-tree-section h2,
+.digital-page .digital-tree-section h3,
+.digital-page .digital-tree-section p { position: relative; z-index: 2; color: #d8ffff; }
+.digital-page .arbol-container {
+  width: min(540px, 100%);
+  height: 450px;
+  margin: 28px auto 18px;
+  isolation: isolate;
+}
+.digital-page .copas {
+  z-index: 2;
+  width: 310px;
+  height: 265px;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+  border-radius: 48% 52% 45% 55%;
+  background:
+    radial-gradient(circle at 18% 58%, #a6fff0 0 2%, transparent 20%),
+    radial-gradient(circle at 31% 23%, #c4fff0 0 4%, transparent 22%),
+    radial-gradient(circle at 53% 14%, #7bf6df 0 5%, transparent 24%),
+    radial-gradient(circle at 78% 28%, #83eaff 0 4%, transparent 22%),
+    radial-gradient(circle at 84% 61%, #5ce3dc 0 4%, transparent 20%),
+    radial-gradient(ellipse at 50% 48%, #83f6e1 0%, #25b9b5 45%, #126d91 78%, transparent 100%);
+  box-shadow: 0 0 35px #64fff0aa, 0 0 85px #21c9ff77;
+  animation: digitalCopaPulso 4s ease-in-out infinite alternate;
+}
+.digital-page .copas::before,
+.digital-page .copas::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -130px;
+  width: 13px;
+  height: 245px;
+  border-radius: 100%;
+  transform-origin: bottom;
+  background: linear-gradient(#a4fff0, #38bde5 60%, #1b6c9a);
+  box-shadow: 0 0 15px #68f4ff;
+}
+.digital-page .copas::before { transform: translateX(-50%) rotate(-47deg); }
+.digital-page .copas::after { transform: translateX(-50%) rotate(47deg); }
+.digital-page .tronco {
+  z-index: 3;
+  left: 50%;
+  bottom: 0;
+  width: 48px;
+  height: 225px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 8% 8%;
+  background: linear-gradient(90deg, #08769b, #a5fff0 48%, #1688a9);
+  box-shadow: 0 0 18px #53eaff, 0 0 42px #16bde588;
+}
+.digital-page .tronco::before,
+.digital-page .tronco::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 135px;
+  height: 48px;
+  border-bottom: 10px solid #52e9ee;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 8px #45eaff);
+}
+.digital-page .tronco::before { right: 22px; transform: rotate(18deg); }
+.digital-page .tronco::after { left: 22px; transform: scaleX(-1) rotate(18deg); }
+.digital-page .raices {
+  z-index: 1;
+  left: 50%;
+  bottom: 2px;
+  width: 380px;
+  max-width: 100%;
+  height: 100px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 50% 10%, #47eaff55, transparent 62%);
+}
+.digital-page .raices::before,
+.digital-page .raices::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 48%;
+  height: 65px;
+  border-top: 5px solid #43d9f0;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 8px #43eaff);
+}
+.digital-page .raices::before { left: 0; transform: rotate(12deg); }
+.digital-page .raices::after { right: 0; transform: scaleX(-1) rotate(12deg); }
+.digital-page .digital-section {
+  background: #061a2a;
+  color: #dffcff;
+}
+.digital-page .digital-section h2 { color: #8df7e9; }
+.digital-page .reto,
+.digital-page form,
+.digital-page .estadistica,
+.digital-page .aportacion {
+  background: linear-gradient(145deg, #0c3042, #092337);
+  color: #e2fbff;
+  border: 1px solid #37cde455;
+  box-shadow: 0 10px 28px #0005;
+}
+.digital-page .reto h3,
+.digital-page .estadistica h3 { color: #75f0dc; }
+.digital-page label { color: #c5f6f0; }
+.digital-page input,
+.digital-page select,
+.digital-page textarea {
+  background: #041827;
+  border-color: #2c8796;
+  color: #efffff;
+}
+.digital-page form button {
+  background: linear-gradient(110deg, #11a7b5, #65f0d5);
+  color: #03232c;
+}
+.digital-page .reconocimientos { background: #08283a; }
+.digital-page #digital-mensaje { color: #85f4d9; }
+@keyframes digitalCopaPulso {
+  from { filter: brightness(.9) saturate(1.05); transform: translateX(-50%) scale(.98); }
+  to { filter: brightness(1.2) saturate(1.25); transform: translateX(-50%) scale(1.035); }
+}
+
+/* Ajustes responsivos exclusivos de los árboles rediseñados. */
+@media (max-width: 600px) {
+  .actions-view .action-tree-scene { height: 350px; }
+  .actions-view .action-crown { transform: translateX(-50%) scale(.82); transform-origin: top center; }
+  .feelings-view .feelings-tree-scene { height: 360px; }
+  .feelings-view .feeling-crown { transform: translateX(-50%) scale(.82); transform-origin: top center; }
+  .digital-page .arbol-container { transform: none; height: 400px; }
+  .digital-page .copas { transform: translateX(-50%) scale(.82); transform-origin: top center; }
+}

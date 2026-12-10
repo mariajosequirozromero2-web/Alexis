@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUELLAS-Pequeñas acciones, grandes cambios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-go="home">✦ HUELLAS</a>
+    <nav>
+      <button class="nav-link active" data-go="home">Inicio</button>
+      <button class="nav-link" data-go="acciones">Árbol de huellas</button>
+      <button class="nav-link" data-go="emociones">Árbol de emociones</button>
+      <button class="nav-link" data-go="fibras">Árbol de fibras</button>
+      <button class="nav-link" data-go="arbol-digital">Árbol digital</button>
+    </nav>
+    <span class="top-note">CRECER JUNTOS ✧</span>
+  </header>
+
+  <main>
+    <!-- PORTADA / SELECTOR -->
+    <section class="view home-view active" id="home">
+      <div class="home-intro">
+        <span class="eyebrow">UN ESPACIO PARA CRECER</span>
+        <h1>HUELLAS<br><em>Pequeñas acciones, grandes cambios</em></h1>
+        <p>Elige uno de los cuatro árboles. Cada espacio tiene un propósito y actividades diferentes.</p>
+      </div>
+      <div class="choice-grid">
+        <article class="choice-card action-choice">
+          <div class="mini-action-tree"><span>✦</span><span>♡</span><span>✧</span><i></i></div>
+          <span class="card-kicker">ÁRBOL 01 · COMUNIDAD</span>
+          <h2>Árbol de huellas</h2>
+          <p>Comparte acciones positivas, completa retos y descubre cómo tus valores pueden mejorar tu escuela.</p>
+          <button class="primary-btn" data-go="acciones">Entrar al árbol de huellas <b>→</b></button>
+        </article>
+        <article class="choice-card emotion-choice">
+          <div class="mini-emotion-tree"><span>☀</span><span>♡</span><span>☁</span><i></i></div>
+          <span class="card-kicker">ÁRBOL 02 · BIENESTAR</span>
+          <h2>Mi árbol de emociones</h2>
+          <p>Reconoce cómo te sientes, registra tus emociones y responde preguntas para conocerte mejor.</p>
+          <button class="warm-btn" data-go="emociones">Entrar a mis emociones <b>→</b></button>
+        </article>
+        <article class="choice-card fibers-choice">
+          <div class="mini-fibers-tree"><span>✧</span><span>✦</span><span>◇</span><i></i></div>
+          <span class="card-kicker">ÁRBOL 03 · FIBRAS DE LUZ</span>
+          <h2>El Árbol de las Fibras Vivas</h2>
+          <p>Deja mensajes de gratitud, empatía, ecología y apoyo. Observa cómo cada acción se convierte en una luz.</p>
+          <button class="fiber-btn" data-go="fibras">Entrar al árbol de fibras <b>→</b></button>
+        </article>
+        <article class="choice-card digital-choice">
+          <div class="mini-digital-tree"><span>✦</span><span>✧</span><span>●</span><i></i></div>
+          <span class="card-kicker">ÁRBOL 04 · PARTICIPACIÓN DIGITAL</span>
+          <h2>Árbol Digital ITACE</h2>
+          <p>Registra acciones positivas, participa en los retos y descubre cómo pequeñas acciones generan grandes cambios.</p>
+          <button class="digital-btn" data-go="arbol-digital">Entrar al árbol digital <b>→</b></button>
+        </article>
+      </div>
+      <div class="home-quote">“Cada árbol crece a su manera. Tú decides qué quieres cultivar.”</div>
+    </section>
+
+    <!-- VISTA 1: ÁRBOL DE HUELLAS -->
+    <section class="view actions-view" id="acciones" hidden>
+      <div class="page-heading action-heading">
+        <button class="back-btn" data-go="home">← Volver al inicio</button>
+        <span class="eyebrow">ÁRBOL 01 · ACCIONES POSITIVAS</span>
+        <h1>Deja una huella.<br><em>Haz crecer tu comunidad.</em></h1>
+        <p>Este árbol crece con las buenas acciones de estudiantes como tú. Cada hoja representa algo positivo que hiciste.</p>
+      </div>
+
+      <div class="action-stats">
+        <div><strong id="count">0</strong><span>Huellas compartidas</span></div>
+        <div><strong id="challengeCount">0</strong><span>Retos aceptados</span></div>
+        <div><strong>4</strong><span>Valores principales</span></div>
+      </div>
+
+      <section class="action-layout">
+        <div class="action-tree-card">
+          <div class="panel-top"><span>✦ ÁRBOL DE LA COMUNIDAD</span><span class="live-dot">● EN CRECIMIENTO</span></div>
+          <div class="action-tree-scene">
+            <div class="action-crown" id="treeCrown"></div>
+            <div class="action-trunk"></div>
+            <div class="action-ground"></div>
+            <p id="treeMsg">Tu primera acción puede hacer crecer este árbol.</p>
+          </div>
+          <div class="tree-legend">
+            <span><i class="dot pink"></i> Gratitud</span><span><i class="dot blue"></i> Respeto</span>
+            <span><i class="dot green"></i> Solidaridad</span><span><i class="dot gold"></i> Responsabilidad</span>
+          </div>
+        </div>
+        <aside class="action-side">
+          <span class="eyebrow">TU TURNO</span>
+          <h2>¿Qué buena acción hiciste?</h2>
+          <p>Cuéntala para agregar una hoja al árbol.</p>
+          <form id="actionForm" class="form-card">
+            <label for="name">Tu nombre o apodo</label>
+            <input id="name" maxlength="35" placeholder="Ej. Alex" required>
+            <label for="value">¿Qué valor representa?</label>
+            <select id="value" required>
+              <option value="">Selecciona un valor</option>
+              <option>Gratitud</option><option>Respeto</option><option>Solidaridad</option>
+              <option>Responsabilidad</option><option>Amabilidad</option><option>Cuidado ambiental</option>
+            </select>
+            <label for="action">Describe tu acción</label>
+            <textarea id="action" rows="3" maxlength="220" placeholder="Hoy ayudé a..." required></textarea>
+            <button class="primary-btn" type="submit">Agregar mi hoja ✨</button>
+            <p class="form-feedback" id="actionFeedback" aria-live="polite"></p>
+          </form>
+        </aside>
+      </section>
+
+      <section class="subsection">
+        <div class="section-title"><span class="eyebrow">MISIÓN DE LA SEMANA</span><h2>Elige un reto y ponlo en práctica.</h2><p>Al aceptar un reto quedará marcado en tu lista.</p></div>
+        <div class="challenge-grid">
+          <article class="challenge-card"><span class="challenge-icon">🌱</span><h3>Cuida tu espacio</h3><p>Deja limpio y ordenado el lugar que utilizaste.</p><button data-challenge="Cuida tu espacio">Aceptar reto →</button></article>
+          <article class="challenge-card"><span class="challenge-icon">💜</span><h3>Comparte amabilidad</h3><p>Ofrece ayuda o palabras de ánimo a alguien.</p><button data-challenge="Comparte amabilidad">Aceptar reto →</button></article>
+          <article class="challenge-card"><span class="challenge-icon">♻️</span><h3>Protege el ambiente</h3><p>Separa tus residuos y evita desperdiciar recursos.</p><button data-challenge="Protege el ambiente">Aceptar reto →</button></article>
+        </div>
+        <div class="accepted-box"><h3>✓ Mis retos aceptados</h3><ul id="acceptedChallenges"><li>Aún no has aceptado retos.</li></ul></div>
+      </section>
+
+      <section class="subsection quiz-section">
+        <div class="section-title"><span class="eyebrow">PON A PRUEBA TUS VALORES</span><h2>Pregunta rápida</h2><p>Elige la respuesta que demuestra una buena convivencia.</p></div>
+        <div class="quiz-card" id="valuesQuiz">
+          <p class="quiz-question" id="valuesQuestion">Si ves que un compañero tiene dificultades con una actividad, ¿qué puedes hacer?</p>
+          <div class="quiz-options" id="valuesOptions">
+            <button data-answer="0">Ignorarlo y seguir con lo mío.</button>
+            <button data-answer="1">Ofrecer ayuda y explicarle con respeto.</button>
+            <button data-answer="2">Burlarme porque no sabe.</button>
+          </div>
+          <p class="quiz-feedback" id="valuesFeedback" aria-live="polite"></p>
+          <button class="text-btn" id="nextValuesQuestion">Siguiente pregunta ↗</button>
+        </div>
+      </section>
+
+      <section class="subsection community-section">
+        <div class="section-title"><span class="eyebrow">VOCES QUE INSPIRAN</span><h2>Huellas de la comunidad</h2></div>
+        <div class="feed" id="feed"><article><b>✦ Una huella de amabilidad</b><p>“Ayudé a un compañero con una actividad que no entendía.”</p><small>Comunidad ITACE · Amabilidad</small></article></div>
+      </section>
+    </section>
+
+    <!-- VISTA 2: ÁRBOL DE EMOCIONES -->
+    <section class="view feelings-view" id="emociones" hidden>
+      <div class="feelings-hero">
+        <button class="back-btn" data-go="home">← Volver al inicio</button>
+        <span class="eyebrow">ÁRBOL 02 · CONÓCETE UN POCO MÁS</span>
+        <h1>Mis emociones<br><em>también florecen.</em></h1>
+        <p>No hay emociones buenas o malas. Todas pueden decirnos algo. Date un momento para reconocer cómo te sientes.</p>
+      </div>
+      <div class="feelings-layout">
+        <section class="feelings-control">
+          <span class="eyebrow">PAUSA Y RESPIRA</span>
+          <h2>¿Cómo te sientes hoy?</h2>
+          <p>Selecciona la emoción que más se acerque a lo que estás sintiendo.</p>
+          <div class="emotion-picker" id="emotionPicker">
+            <button class="emotion-option selected" data-emotion="alegria"><span>😊</span>Alegría</button>
+            <button class="emotion-option" data-emotion="tristeza"><span>😢</span>Tristeza</button>
+            <button class="emotion-option" data-emotion="enojo"><span>😠</span>Enojo</button>
+            <button class="emotion-option" data-emotion="miedo"><span>😟</span>Miedo</button>
+            <button class="emotion-option" data-emotion="calma"><span>🌿</span>Calma</button>
+            <button class="emotion-option" data-emotion="gratitud"><span>💗</span>Gratitud</button>
+          </div>
+          <label for="emotionNote">¿Qué pudo influir en cómo te sientes? (opcional)</label>
+          <textarea id="emotionNote" rows="3" maxlength="180" placeholder="Hoy me siento así porque..."></textarea>
+          <button class="warm-btn" id="addEmotion">Guardar en mi árbol 🍃</button>
+          <p id="emotionFeedback" class="emotion-feedback" aria-live="polite">Tu registro es privado en esta página.</p>
+        </section>
+        <section class="feelings-tree-card">
+          <div class="feelings-tree-title"><span>MI JARDÍN INTERIOR</span><span>☼</span></div>
+          <div class="feelings-tree-scene" id="emotionTree">
+            <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="feeling-crown"></div><div class="feeling-trunk"></div><div class="feeling-ground"></div>
+          </div>
+          <div class="feelings-total">Hojas que he cultivado <strong id="emotionTotal">0</strong></div>
+        </section>
+      </div>
+
+      <section class="feelings-lower">
+        <div class="reflection-card">
+          <span class="eyebrow">PREGUNTA PARA REFLEXIONAR</span>
+          <h2 id="reflectionQuestion">¿Qué cosa pequeña te hizo sentir bien hoy?</h2>
+          <textarea id="reflectionAnswer" rows="3" maxlength="220" placeholder="Escribe tu respuesta aquí..."></textarea>
+          <button class="warm-btn" id="saveReflection">Guardar mi reflexión</button>
+          <p id="reflectionFeedback" aria-live="polite"></p>
+        </div>
+        <div class="history-card">
+          <div class="history-heading"><div><span class="eyebrow">MI RECORRIDO</span><h2>Mis registros</h2></div><button class="clear-btn" id="clearEmotions">Borrar registros</button></div>
+          <div id="emotionHistory"><p>Todavía no tienes registros. Agrega tu primera hoja.</p></div>
+        </div>
+      </section>
+
+      <section class="feelings-challenge">
+        <span class="eyebrow">RETO DE AUTOCONOCIMIENTO</span>
+        <h2>Un minuto para ti</h2>
+        <p>Haz una pausa, respira con calma y piensa en algo que necesitas hoy: descansar, pedir ayuda, hablar con alguien o simplemente continuar con tu día.</p>
+        <button class="warm-btn" id="completePause">Ya hice mi pausa ✓</button>
+        <p id="pauseFeedback" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- VISTA 3: ÁRBOL DE LAS FIBRAS VIVAS -->
+    <section class="view fibers-view" id="fibras" hidden>
+      <div class="fibers-heading">
+        <button class="back-btn" data-go="home">← Volver al inicio</button>
+        <span class="eyebrow">ÁRBOL 03 · FIBRAS DE LUZ Y DESEOS</span>
+        <h1>El Árbol de las<br><em>Fibras Vivas</em></h1>
+        <p>Cada pequeña acción enciende una fibra de luz. Comparte algo positivo y descubre los mensajes que otras personas han sembrado.</p>
+      </div>
+      <section id="arbol-fibras-widget" class="af-shell">
+        <canvas id="af-canvas" aria-label="Árbol luminoso interactivo. Selecciona una luz para leer su mensaje."></canvas>
+        <header class="af-top-hud">
+          <div class="af-title-group">
+            <span class="af-kicker">HUELLAS • PEQUEÑAS ACCIONES, GRANDES CAMBIOS</span>
+            <h2 class="af-title">El Árbol de las Fibras Vivas</h2>
+            <p class="af-instruction">Selecciona una luz para leer el mensaje que guarda.</p>
+          </div>
+          <nav class="af-filtros" aria-label="Filtrar hojas por valor">
+            <button type="button" class="af-chip active" data-filtro="todos">Todos (<span id="af-total">0</span>)</button>
+            <button type="button" class="af-chip" data-filtro="gratitud" style="--dot:#fbbf24">Gratitud</button>
+            <button type="button" class="af-chip" data-filtro="empatia" style="--dot:#f472b6">Empatía</button>
+            <button type="button" class="af-chip" data-filtro="ecologia" style="--dot:#34d399">Ecología</button>
+            <button type="button" class="af-chip" data-filtro="apoyo" style="--dot:#38bdf8">Apoyo</button>
+          </nav>
+        </header>
+        <div id="af-popover" class="af-popover" hidden>
+          <div class="af-pop-head"><span id="af-pop-tag" class="af-pop-tag">Gratitud</span><span id="af-pop-author">@Mei</span></div>
+          <p id="af-pop-text" class="af-pop-text"></p>
+        </div>
+        <div class="af-bottom-dock">
+          <form id="af-form" class="af-dock-form">
+            <select id="af-cat" aria-label="Categoría de la acción">
+              <option value="gratitud">✨ Gratitud</option>
+              <option value="empatia">💗 Empatía</option>
+              <option value="ecologia">🌿 Ecología</option>
+              <option value="apoyo">💠 Apoyo</option>
+            </select>
+            <input type="text" id="af-msg" maxlength="80" placeholder="Escribe una pequeña acción que deje huella hoy..." required>
+            <input type="text" id="af-user" maxlength="20" placeholder="Tu nombre o apodo" class="af-input-user">
+            <button type="submit" class="af-btn-pulse"><span>Enviar pulso</span><span aria-hidden="true">➜</span></button>
+          </form>
+          <p class="af-status" id="af-status" aria-live="polite">Tu mensaje hará aparecer una nueva luz en el árbol.</p>
+        </div>
+      </section>
+
+      <div class="fiber-extra-grid">
+        <section class="fiber-quiz-card">
+          <span class="eyebrow">PREGUNTA INTERACTIVA</span>
+          <h2>¿Qué harías tú?</h2>
+          <p id="af-question">Una compañera está pasando un día difícil. ¿Qué acción demuestra empatía?</p>
+          <div id="af-answers" class="af-answers">
+            <button type="button" data-answer="0">Decirle que no exagere.</button>
+            <button type="button" data-answer="1">Escucharla con respeto y preguntarle si necesita apoyo.</button>
+            <button type="button" data-answer="2">Ignorarla.</button>
+          </div>
+          <p id="af-quiz-feedback" aria-live="polite"></p>
+          <button class="af-next-question" id="af-next-question" type="button">Otra pregunta ↗</button>
+        </section>
+        <section class="fiber-challenge-card">
+          <span class="eyebrow">RETO DE LAS FIBRAS</span>
+          <h2>Enciende una buena acción</h2>
+          <p>Elige un reto para realizar durante el día. Cuando lo completes, márcalo como terminado.</p>
+          <div id="af-challenges">
+            <label><input type="checkbox"> Agradece a alguien por algo que hizo.</label>
+            <label><input type="checkbox"> Escucha a una persona sin interrumpir.</label>
+            <label><input type="checkbox"> Cuida una zona de tu escuela o comunidad.</label>
+            <label><input type="checkbox"> Ofrece apoyo a alguien que lo necesite.</label>
+          </div>
+          <p class="af-challenge-progress" id="af-challenge-progress">Retos completados: 0 de 4</p>
+        </section>
+      </div>
+      <p class="fiber-return"></p>
+    </section>
+  </main>
+
+  <section id="arbol-digital" class="view digital-page" hidden>
+  <div class="digital-heading"><button class="back-btn" data-go="home">← Volver al inicio</button></div>
+  <div class="digital-heading">
+    <span class="eyebrow">ÁRBOL 04 · COMUNIDAD ITACE</span>
+    <h1>🌳 Árbol Digital ITACE</h1>
+    <p>Pequeñas acciones construyen un futuro extraordinario. Cada acción positiva representa una nueva hoja que ayuda a nuestro árbol a crecer.</p>
+  </div>
+  <section class="digital-tree-section">
+    <h2>Nuestro árbol comunitario</h2>
+    <div class="arbol-container">
+      <div id="digital-copas" class="copas"></div>
+      <div class="tronco"></div><div class="raices"></div>
+    </div>
+    <h3 id="digital-contadorHojas">0 hojas en nuestro árbol</h3>
+    <p>¡Ayúdanos a hacerlo crecer!</p>
+  </section>
+  <section id="digital-retos" class="digital-section">
+    <h2>Retos comunitarios</h2>
+    <div class="retos-container">
+      <div class="reto"><span>💚</span><h3>Gratitud</h3><p>Agradece a alguien por algo que haya hecho por ti.</p></div>
+      <div class="reto"><span>🤝</span><h3>Solidaridad</h3><p>Ayuda a un compañero que lo necesite.</p></div>
+      <div class="reto"><span>🌎</span><h3>Cuidado ambiental</h3><p>Recoge basura y mantén limpia tu escuela.</p></div>
+      <div class="reto"><span>❤️</span><h3>Respeto</h3><p>Trata a todos con respeto y amabilidad.</p></div>
+      <div class="reto"><span>⭐</span><h3>Responsabilidad</h3><p>Cumple tus compromisos y actividades.</p></div>
+    </div>
+  </section>
+  <section id="digital-participar" class="digital-section">
+    <h2>Registra tu acción positiva</h2>
+    <form id="digital-formulario">
+      <label for="digital-nombre">Nombre del estudiante</label><input type="text" id="digital-nombre" required>
+      <label for="digital-grupo">Grupo</label><input type="text" id="digital-grupo" placeholder="Ej. 502 B" required>
+      <label for="digital-categoria">Tipo de acción</label>
+      <select id="digital-categoria" required>
+        <option value="">Selecciona una categoría</option><option>Gratitud</option><option>Respeto</option><option>Solidaridad</option><option>Responsabilidad</option><option>Cuidado ambiental</option>
+      </select>
+      <label for="digital-accion">Describe tu acción positiva</label><textarea id="digital-accion" required></textarea>
+      <button type="submit">Enviar aportación 🌱</button>
+    </form>
+    <p id="digital-mensaje" role="status"></p>
+  </section>
+  <section id="digital-estadisticas" class="digital-section">
+    <h2>Estadísticas de participación</h2>
+    <div class="estadisticas-container">
+      <div class="estadistica"><h3 id="digital-total">0</h3><p>Acciones aprobadas</p></div>
+      <div class="estadistica"><h3 id="digital-pendientes">0</h3><p>Por revisar</p></div>
+      <div class="estadistica"><h3 id="digital-estudiantes">0</h3><p>Estudiantes participantes</p></div>
+    </div>
+  </section>
+  <section class="digital-section reconocimientos">
+    <h2>🏆 Reconocimientos digitales</h2><p id="digital-reconocimiento">¡Participa y consigue tu primer reconocimiento!</p>
+  </section>
+  <section id="digital-admin" class="digital-section">
+    <h2>Panel de administración</h2><p>Revisa las aportaciones de los estudiantes.</p>
+    <div id="digital-listaAportaciones"></div>
+  </section>
+</section>
+
+  <footer><span>✦ HUELLAS · ITACE</span><span>Crecer también es aprender a cuidarnos.</span><button data-go="home">Volver al inicio ↑</button></footer>
+  <script src="java.js"></script>
+</body>
+</html>
